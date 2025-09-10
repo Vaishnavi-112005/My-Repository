@@ -1,0 +1,15 @@
+def remove_element_recursive(lst, target):
+    if not lst:
+        return []
+    head, *tail = lst
+    if head == target:
+        return remove_element_recursive(tail, target)
+    else:
+        return [head] + remove_element_recursive(tail, target)
+
+# Example usage
+original_list = [1, 2, 3, 2, 4, 2, 5]
+cleaned_list = remove_element_recursive(original_list, 2)
+
+print("Original List:", original_list)
+print("Cleaned List:", cleaned_list)
